@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import Avatar from "@/components/Avatar";
+import FrontLine from "@/components/FrontLine";
 import { api, useUser } from "@/lib/client";
 import type { City, LeaderboardRow } from "@/lib/types";
 
@@ -40,14 +41,20 @@ export default function LeaderboardPage() {
 
   return (
     <div>
-      <h1 className="font-display text-4xl font-bold tracking-tight">Leaderboard</h1>
-      <p className="mt-2 max-w-xl text-muted">
-        Players are ranked by average points per forecast. The Pros are the
-        official forecast, so anyone listed above them is beating it.
+      <h1 className="max-w-2xl font-display text-4xl font-bold tracking-tight sm:text-5xl">Can you beat the forecast?</h1>
+      <p className="mt-3 max-w-xl text-lg text-muted">
+        Each day, players call tomorrow’s weather and get scored against what really happens.
+        The Pros are the official forecast. Finish above their line and you’re a better forecaster.
       </p>
+      {user === null && (
+        <Link href="/login" className="btn btn-primary mt-5">
+          Start predicting
+        </Link>
+      )}
 
-      <div className="mt-6 flex flex-wrap items-end gap-4">
-        <div role="group" aria-label="Time period" className="flex overflow-hidden rounded-md border border-line bg-panel">
+      <h2 className="mt-12 font-display text-2xl font-bold">Leaderboard</h2>
+      <div className="mt-4 flex flex-wrap items-end gap-4">
+        <div role="group" aria-label="Time period" className="flex overflow-hidden rounded-lg border border-line bg-panel">
           {periods.map((p) => (
             <button
               key={p.value}
@@ -92,11 +99,11 @@ export default function LeaderboardPage() {
 
       <div className="mt-6">
         {board.isLoading ? (
-          <p className="text-muted">Loading the leaderboard…</p>
+          <div className="card h-48 animate-pulse" aria-label="Loading the leaderboard" />
         ) : board.isError ? (
           <p role="alert" className="text-bad">{(board.error as Error).message}</p>
         ) : rows.length === 0 ? (
-          <div className="border-l-4 border-line bg-panel p-5">
+          <div className="notice">
             <p className="font-semibold">No one is ranked yet.</p>
             <p className="mt-1 text-muted">
               Rankings appear once a day has been scored. A player needs at least{" "}
@@ -113,37 +120,51 @@ export default function LeaderboardPage() {
             </p>
           </div>
         ) : (
-          <ol className="border-y border-line">
+          <ol className="card overflow-hidden">
             {rows.map((r, i) => {
               const isPros = r.user_id === null;
+              const isMe = !!user && r.user_id === user.id;
               const beatingPros = prosIndex !== -1 && i < prosIndex;
+              if (isPros) {
+                return (
+                  <li key="pros" className="relative bg-fog/70 px-4 pt-1 pb-3">
+                    <FrontLine className="mb-2" />
+                    <div className="flex items-center gap-4">
+                      <span className="num w-12 shrink-0 font-display text-3xl font-bold text-muted">{r.rank}</span>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-display text-lg font-bold">The Pros</p>
+                        <p className="text-sm text-muted">The official forecast. Everyone above this front is beating it.</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="num font-display text-2xl font-bold">{r.avg_points.toFixed(1)}</p>
+                        <p className="text-xs text-muted">avg points</p>
+                      </div>
+                    </div>
+                  </li>
+                );
+              }
               return (
                 <li
-                  key={r.user_id ?? "pros"}
-                  className={
-                    isPros
-                      ? "flex items-center gap-4 border-y-2 border-front bg-front/10 px-3 py-3"
-                      : "flex items-center gap-4 border-b border-line bg-panel px-3 py-3 last:border-b-0"
-                  }
+                  key={r.user_id}
+                  className={`flex items-center gap-4 border-b border-line px-4 py-3 last:border-b-0 ${
+                    isMe ? "bg-front/8" : "bg-panel"
+                  }`}
                 >
-                  <span className="num w-12 shrink-0 font-display text-3xl font-bold">
+                  <span
+                    className={`num w-12 shrink-0 font-display text-3xl font-bold ${
+                      beatingPros ? "text-front" : "text-ink"
+                    }`}
+                  >
                     {r.rank}
                   </span>
                   <Avatar url={r.avatar_url} name={r.username} />
                   <div className="min-w-0 flex-1">
-                    {isPros ? (
-                      <p className="font-semibold">The Pros</p>
-                    ) : (
-                      <Link href={`/players/${r.user_id}`} className="font-semibold hover:underline">
-                        {r.username}
-                      </Link>
-                    )}
+                    <Link href={`/players/${r.user_id}`} className="font-semibold hover:underline">
+                      {r.username}
+                    </Link>
+                    {isMe && <span className="ml-2 rounded-full bg-front px-2 py-0.5 text-xs font-semibold text-white">You</span>}
                     <p className="text-sm text-muted">
-                      {isPros
-                        ? "Official forecast. Beat this line to beat the forecaster."
-                        : `${r.forecasts} ${r.forecasts === 1 ? "forecast" : "forecasts"}${
-                            beatingPros ? " · beating the Pros" : ""
-                          }`}
+                      {r.forecasts} {r.forecasts === 1 ? "forecast" : "forecasts"}
                     </p>
                   </div>
                   <div className="text-right">

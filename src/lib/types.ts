@@ -49,6 +49,7 @@ export type ForecastDay = {
     rain_chance: number;
     wind_mph: number;
   } | null;
+  forecast: Weather | null; // test mode only
 };
 
 export type PredictionRecord = {

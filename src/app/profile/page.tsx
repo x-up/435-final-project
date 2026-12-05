@@ -130,7 +130,7 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-4">
+      <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
         {[
           ["Total points", profile.total_points],
           ["Times beat the Pros", profile.beat_forecaster_count],
@@ -148,9 +148,9 @@ export default function ProfilePage() {
       {badges.length === 0 ? (
         <p className="mt-2 text-muted">No badges earned yet. Your first one comes with your first scored prediction.</p>
       ) : (
-        <ul className="mt-3 divide-y divide-line border-y border-line bg-panel">
+        <ul className="card mt-3 divide-y divide-line overflow-hidden">
           {badges.map((b) => (
-            <li key={b.name} className="px-3 py-3">
+            <li key={b.name} className="px-4 py-3">
               <p className="font-semibold">{b.name}</p>
               <p className="text-sm text-muted">{b.description}</p>
             </li>
@@ -165,7 +165,7 @@ export default function ProfilePage() {
           <Link href="/" className="font-semibold text-front underline">leaderboard</Link> to follow them.
         </p>
       ) : (
-        <ul className="mt-3 divide-y divide-line border-y border-line bg-panel">
+        <ul className="card mt-3 divide-y divide-line overflow-hidden">
           {following.data?.following.map((f) => (
             <li key={f.id} className="flex items-center gap-3 px-3 py-3">
               <Avatar url={f.avatar_url} name={f.username} />

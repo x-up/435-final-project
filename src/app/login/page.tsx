@@ -58,7 +58,7 @@ function LoginForm() {
   }
 
   return (
-    <div className="mx-auto max-w-sm">
+    <div className="card mx-auto mt-4 max-w-sm p-6 sm:p-8">
       <h1 className="font-display text-3xl font-bold">
         {mode === "signin" ? "Sign in" : "Create an account"}
       </h1>

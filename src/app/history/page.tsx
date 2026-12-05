@@ -30,7 +30,7 @@ function Row({ p }: { p: PredictionRecord }) {
         {scored ? (
           <p className="font-semibold">
             <span className="num font-display text-2xl">{p.points}</span> points
-            {beat && <span className="ml-2 rounded bg-sun px-2 py-0.5 text-sm">Beat the Pros</span>}
+            {beat && <span className="ml-2 rounded-full bg-sun px-2.5 py-0.5 text-sm">Beat the Pros</span>}
           </p>
         ) : (
           <p className="text-muted">Awaiting results</p>
@@ -113,7 +113,7 @@ export default function HistoryPage() {
       ) : history.isError ? (
         <p role="alert" className="mt-6 text-bad">{(history.error as Error).message}</p>
       ) : list.length === 0 ? (
-        <div className="mt-6 border-l-4 border-line bg-panel p-5">
+        <div className="notice mt-6">
           <p className="font-semibold">You haven’t made any predictions yet.</p>
           <p className="mt-1 text-muted">Open the Predict page to make your first one.</p>
         </div>
@@ -124,7 +124,7 @@ export default function HistoryPage() {
             {scored.length} scored {scored.length === 1 ? "day" : "days"}. You beat the Pros on{" "}
             <span className="num font-bold">{beat}</span>.
           </p>
-          <ul className="mt-4 border-y border-line">
+          <ul className="card mt-4 overflow-hidden">
             {list.map((p) => (
               <Row key={p.id} p={p} />
             ))}

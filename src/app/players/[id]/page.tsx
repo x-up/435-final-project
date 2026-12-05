@@ -62,7 +62,7 @@ export default function PlayerPage({ params }: { params: Promise<{ id: string }>
         <p role="alert" className="mt-2 text-bad">{(toggle.error as Error).message}</p>
       )}
 
-      <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-4">
+      <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
         {[
           ["Total points", p.total_points],
           ["Times beat the Pros", p.beat_forecaster_count],
@@ -80,7 +80,7 @@ export default function PlayerPage({ params }: { params: Promise<{ id: string }>
       {badges.length === 0 ? (
         <p className="mt-2 text-muted">No badges earned yet.</p>
       ) : (
-        <ul className="mt-3 divide-y divide-line border-y border-line bg-panel">
+        <ul className="card mt-3 divide-y divide-line overflow-hidden">
           {badges.map((b) => (
             <li key={b.name} className="flex flex-wrap items-baseline justify-between gap-2 px-3 py-3">
               <div>

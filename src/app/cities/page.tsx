@@ -47,12 +47,12 @@ export default function CitiesPage() {
         <p role="alert" className="mt-3 text-bad">{(toggle.error as Error).message}</p>
       )}
 
-      <ul className="mt-6 divide-y divide-line border-y border-line bg-panel">
+      <ul className="card mt-6 divide-y divide-line overflow-hidden">
         {all.isLoading && <li className="px-3 py-3 text-muted">Loading cities…</li>}
         {all.data?.cities.map((c) => {
           const added = mineIds.has(c.id);
           return (
-            <li key={c.id} className="flex items-center justify-between gap-4 px-3 py-3">
+            <li key={c.id} className="flex items-center justify-between gap-4 px-4 py-3">
               <div>
                 <p className="font-semibold">{c.name}</p>
                 <p className="text-sm text-muted">

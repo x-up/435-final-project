@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function SignInPrompt({ action }: { action: string }) {
   return (
-    <div className="border-l-4 border-front bg-panel p-5">
+    <div className="notice">
       <p className="font-semibold">Sign in to {action}.</p>
       <p className="mt-1 text-muted">
         Browsing the leaderboard and cities doesn’t need an account.
