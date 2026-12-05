@@ -1,26 +1,232 @@
 @import "tailwindcss";
 
+/* Palette borrows from weather-map symbols: cold-front blue, warm-front red. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fog: #eef1f4;
+  --panel: #ffffff;
+  --ink: #14213d;
+  --muted: #5a6a7e;
+  --line: #d3dae2;
+  --front: #2f5bea;
+  --warm: #d6342c;
+  --good: #1b7a4b;
+  --bad: #b3261e;
+  --sun: #f5b83d;
+  --night: #14213d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-fog: var(--fog);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-front: var(--front);
+  --color-warm: var(--warm);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-sun: var(--sun);
+  --color-night: var(--night);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fog);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Surfaces ---------- */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.notice {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--front);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 120ms, border-color 120ms, transform 80ms;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--front);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #2149c9;
+}
+.btn-quiet {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.btn-quiet:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+.btn-test {
+  background: var(--sun);
+  color: var(--ink);
+}
+.btn-test:hover:not(:disabled) {
+  background: #e9a821;
+}
+
+/* ---------- Form fields ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.field input:not([type="range"]):not([type="checkbox"]):not([type="file"]),
+.field select,
+select.control {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+/* Number stepper: [−][ value ][+] */
+.stepper {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  overflow: hidden;
+}
+.stepper:focus-within {
+  border-color: var(--front);
+}
+.stepper button {
+  width: 2.5rem;
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--muted);
+  background: var(--fog);
+  cursor: pointer;
+}
+.stepper button:hover {
+  color: var(--ink);
+  background: #e2e7ec;
+}
+.stepper input {
+  min-width: 0;
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  -moz-appearance: textfield;
+}
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.stepper input:focus-visible {
+  outline: none;
+}
+
+/* Rain slider */
+input[type="range"].rain {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--front) 0%,
+    var(--front) var(--pct),
+    var(--line) var(--pct),
+    var(--line) 100%
+  );
+  cursor: pointer;
+}
+input[type="range"].rain::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 3px solid var(--front);
+}
+input[type="range"].rain::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 3px solid var(--front);
+}
+
+:focus-visible {
+  outline: 3px solid var(--front);
+  outline-offset: 2px;
+}
+
+/* Result reveal after saving or simulating */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.settle {
+  animation: settle 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
